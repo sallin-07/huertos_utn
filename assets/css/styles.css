@@ -1401,3 +1401,56 @@ html[data-theme="dark"] .dev-notice-text {
         padding: 26px 18px;
     }
 }
+
+/* 16-. JUSTIFICACIÓN GENERAL DE TEXTOS */
+
+.main-content p,
+.intro-text p,
+.content-block p,
+.info-card p,
+.detail-card-body p,
+.carreras-list,
+.carreras-list li,
+.layers-list li,
+.tag-list li,
+.glossary-popover-body {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+}
+
+/* Mantener centrado solo donde conviene visualmente */
+.info-card h2,
+.info-card h3,
+.gallery-item figcaption,
+.table-figure figcaption,
+.dev-notice-box,
+.dev-notice-text {
+    text-align: center;
+}
+
+@media (max-width: 550px) {
+    .main-content p,
+    .intro-text p,
+    .content-block p,
+    .info-card p,
+    .detail-card-body p,
+    .carreras-list,
+    .carreras-list li,
+    .layers-list li,
+    .tag-list li,
+    .glossary-popover-body {
+        text-align: justify;
+        text-justify: inter-word;
+        overflow-wrap: break-word;
+    }
+
+    .info-card h2,
+    .info-card h3,
+    .gallery-item figcaption,
+    .table-figure figcaption,
+    .dev-notice-box,
+    .dev-notice-text {
+        text-align: center;
+    }
+}
