@@ -1136,7 +1136,7 @@ html[data-theme="dark"] .site-header.scrolled .main-nav a:not(.active):hover {
 html[data-theme="dark"] .site-header.scrolled .main-nav a.active {
     background-color: #090E0C;
     color: #7ED4A6;
-    border: 1px solid rgba(126, 212, 166, 0.28);
+    /* border: 1px solid rgba(126, 212, 166, 0.28); */
 }
 
 html[data-theme="dark"] .site-header.scrolled .theme-toggle,
@@ -1353,4 +1353,51 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb {
 
 html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
     background: #7ED4A6;
+}
+
+/* 15-. AVISO DE PÁGINA EN DESARROLLO (TEMPORALMENTE) */
+
+.dev-notice-box {
+    max-width: 640px;
+    margin: 36px auto;
+    padding: 36px 28px;
+    text-align: center;
+    background-color: var(--color-accent-mint);
+    border: 1.5px solid var(--color-accent-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(37, 91, 65, 0.08);
+}
+
+.dev-notice-box .page-title {
+    margin-bottom: 12px;
+}
+
+.dev-notice-text {
+    font-size: 0.96rem;
+    color: var(--color-text-body);
+    margin: 0 auto 24px;
+    max-width: 500px;
+    text-align: center;
+}
+
+.dev-notice-actions {
+    justify-content: center;
+    margin-top: 0;
+}
+
+html[data-theme="dark"] .dev-notice-box {
+    background-color: #16221D;
+    border-color: #2F4F41;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .dev-notice-text {
+    color: var(--color-text-body);
+}
+
+@media (max-width: 550px) {
+    .dev-notice-box {
+        margin: 16px auto;
+        padding: 26px 18px;
+    }
 }
