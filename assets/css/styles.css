@@ -281,43 +281,44 @@ a {
 /* Estado inicial: letras blancas sobre fondo verde */
 .main-nav a {
     display: inline-block;
-    padding: 6px 14px;
+    padding: 6px 10px;
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.4px;
     color: var(--color-text-light);
-    border-radius: var(--radius-pill);
-    transition: background-color 0.3s ease, color 0.3s ease, transform var(--transition-fast);
+    background-color: transparent;
+    border-radius: 0;
+    transition: color 0.3s ease, transform var(--transition-fast);
 }
 
 .main-nav a:not(.active):hover {
     color: var(--color-nav-hover);
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: transparent;
     transform: translateY(-1px);
 }
 
 .main-nav a.active {
-    background-color: var(--color-pill-active);
-    color: var(--color-primary-dark);
+    background-color: transparent;
+    color: var(--color-nav-hover);
     font-weight: 700;
 }
 
 /* Al bajar (.site-header.scrolled): letras verdes sobre fondo blanco */
 .site-header.scrolled .main-nav a {
     color: var(--color-primary-dark);
+    background-color: transparent;
 }
 
 .site-header.scrolled .main-nav a:not(.active):hover {
     color: var(--color-primary-hover);
-    background-color: var(--color-accent-mint);
+    background-color: transparent;
 }
 
 .site-header.scrolled .main-nav a.active {
-    background-color: var(--color-primary-dark);
-    color: var(--color-text-light);
+    background-color: transparent;
+    color: var(--color-primary-hover);
     font-weight: 700;
 }
-
 /* 4-. CONTENIDO PRINCIPAL Y TIPOGRAFÍA */
 
 .main-content {
@@ -830,9 +831,10 @@ html[data-theme="dark"] .img-credit {
     .main-nav a {
         display: block;
         width: 100%;
-        padding: 10px 16px;
+        padding: 10px 12px;
         font-size: 0.82rem;
-        border-radius: 10px;
+        background-color: transparent;
+        border-radius: 0;
     }
 
     .cards-grid {
@@ -1134,9 +1136,8 @@ html[data-theme="dark"] .site-header.scrolled .main-nav a:not(.active):hover {
 }
 
 html[data-theme="dark"] .site-header.scrolled .main-nav a.active {
-    background-color: #090E0C;
+    background-color: transparent;
     color: #7ED4A6;
-    /* border: 1px solid rgba(126, 212, 166, 0.28); */
 }
 
 html[data-theme="dark"] .site-header.scrolled .theme-toggle,
@@ -1355,7 +1356,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
     background: #7ED4A6;
 }
 
-/* 15-. AVISO DE PÁGINA EN DESARROLLO (TEMPORALMENTE) */
+/* 15-. AVISO DE PÁGINA EN DESARROLLO (TEMPORALMENTE)
 
 .dev-notice-box {
     max-width: 640px;
@@ -1400,7 +1401,7 @@ html[data-theme="dark"] .dev-notice-text {
         margin: 16px auto;
         padding: 26px 18px;
     }
-}
+} */
 
 /* 16-. JUSTIFICACIÓN GENERAL DE TEXTOS */
 
@@ -1452,5 +1453,124 @@ html[data-theme="dark"] .dev-notice-text {
     .dev-notice-box,
     .dev-notice-text {
         text-align: center;
+    }
+}
+
+/* 17-. PÁGINA DE ERROR 404 */
+
+.error-404-box {
+    max-width: 640px;
+    margin: 28px auto 12px;
+    padding: 40px 30px;
+    background-color: var(--color-accent-mint);
+    border: 1.5px solid var(--color-accent-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(37, 91, 65, 0.08);
+    text-align: center;
+}
+
+.error-404-illustration {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary-dark);
+    margin-bottom: 12px;
+}
+
+.error-404-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    margin-bottom: 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: var(--color-primary-dark);
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-accent-border);
+    border-radius: var(--radius-pill);
+}
+
+.error-404-title {
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.main-content .error-404-text,
+.error-404-text {
+    max-width: 510px;
+    margin: 0 auto 26px;
+    font-size: 0.95rem;
+    color: var(--color-text-body);
+    text-align: center;
+}
+
+.error-404-actions {
+    justify-content: center;
+    margin-top: 0;
+}
+
+.btn-secondary-outline {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--color-primary-dark);
+    border: 1.5px solid var(--color-primary-dark);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 12px 22px;
+    border-radius: var(--radius-btn);
+    letter-spacing: 0.4px;
+    line-height: 1.35;
+    max-width: 280px;
+    transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-secondary-outline:hover {
+    background-color: var(--color-primary-dark);
+    color: var(--color-text-light);
+    transform: translateY(-2px);
+}
+
+html[data-theme="dark"] .error-404-box {
+    background-color: #16221D;
+    border-color: #2F4F41;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme="dark"] .error-404-illustration {
+    color: #7ED4A6;
+}
+
+html[data-theme="dark"] .error-404-badge {
+    background-color: #0F1714;
+    color: #8CE0B3;
+    border-color: #2F5745;
+}
+
+html[data-theme="dark"] .btn-secondary-outline {
+    color: #8CE0B3;
+    border-color: #63BE8E;
+}
+
+html[data-theme="dark"] .btn-secondary-outline:hover {
+    background-color: #2A6B4C;
+    border-color: #2A6B4C;
+    color: #FFFFFF;
+}
+
+@media (max-width: 550px) {
+    .error-404-box {
+        margin: 14px auto;
+        padding: 28px 18px;
+    }
+
+    .main-content .error-404-text,
+    .error-404-text {
+        text-align: center;
+    }
+
+    .btn-secondary-outline {
+        max-width: 100%;
+        width: 100%;
     }
 }
