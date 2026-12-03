@@ -1,17 +1,18 @@
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Marcar solo el botón de la página actual
     const navLinks = document.querySelectorAll('.main-nav a');
-    let currentPage = window.location.pathname.split('/').pop();
+    let currentPage = decodeURIComponent(window.location.pathname.split('/').pop() || '');
 
-    // Si entras a la raíz del directorio en XAMPP (ej. /huertos-utn/), asumir index.html
-    if (!currentPage || currentPage === '') {
+    if (!currentPage) {
         currentPage = 'index.html';
     }
 
+    const normalizedCurrentPage = currentPage.toLowerCase();
+
     navLinks.forEach((link) => {
-        const hrefPage = link.getAttribute('href');
+        const hrefPage = (link.getAttribute('href') || '').toLowerCase();
         link.classList.remove('active');
-        if (hrefPage === currentPage) {
+        if (hrefPage === normalizedCurrentPage) {
             link.classList.add('active');
         }
     });
@@ -39,7 +40,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         animatedElements.forEach((el) => observer.observe(el));
     } else {
-        // Respaldo para navegadores antiguos
         animatedElements.forEach((el) => el.classList.add('is-visible'));
     }
 
@@ -216,7 +216,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 7. Botón manual de modo oscuro / claro con persistencia
     const themeToggleBtn = document.getElementById('theme-toggle');
-    const themeText = themeToggleBtn ? themeToggleBtn.querySelector('.theme-toggle-text') : null;
     const STORAGE_KEY = 'utn-huertos-theme';
 
     const applyTheme = (theme) => {
@@ -227,7 +226,6 @@ document.addEventListener('DOMContentLoaded', () => {
             themeToggleBtn.setAttribute('aria-label', isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
             themeToggleBtn.setAttribute('aria-pressed', String(isDark));
         }
-        
     };
 
     const savedTheme = localStorage.getItem(STORAGE_KEY);
@@ -241,4 +239,16 @@ document.addEventListener('DOMContentLoaded', () => {
             applyTheme(nextTheme);
         });
     }
+
+    // 8. Función para actualizar automáticamente el año del copyright
+    function actualizarAnioCopyright() {
+        const anioActual = new Date().getFullYear();
+        const elementosAnio = document.querySelectorAll('[data-copyright-year]');
+
+        elementosAnio.forEach((el) => {
+            el.textContent = anioActual;
+        });
+    }
+
+    actualizarAnioCopyright();
 });
