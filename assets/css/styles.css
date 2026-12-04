@@ -75,54 +75,95 @@ a {
     background-color: var(--color-primary-dark);
     color: var(--color-text-light);
     padding: 12px 0;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
-    border-bottom: 1px solid transparent;
+    box-shadow: none;
+    border-bottom: none;
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 100;
-    transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 /* Estado al bajar en la página (animación hacia blanco con letras verdes) */
 .site-header.scrolled {
     background-color: #FFFFFF;
     color: var(--color-primary-dark);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-    border-bottom-color: #E1EFE7;
+    box-shadow: none;
+    border-bottom: none;
 }
 
 .header-content {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 16px;
 }
 
 /* Logotipo y Nombre Institucional */
 .brand-logo {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
+    margin-right: 36px; /* Separa el logo de INICIO sin tocar los demás enlaces */
     text-decoration: none;
     outline: none;
     flex-shrink: 0;
+    position: relative;
 }
 
 .brand-logo img {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
+    height: 44px;
+    width: auto;
+    max-width: none;
     object-fit: contain;
-    background-color: var(--color-text-light);
-    padding: 1px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-    transition: transform var(--transition-fast);
+    border-radius: 0;
+    background-color: transparent;
+    padding: 0;
+    box-shadow: none;
+    transition: opacity 0.25s ease;
 }
 
-.brand-logo:hover img {
-    transform: scale(1.05);
+/* El logo original define el tamaño del contenedor en flujo normal */
+.brand-logo .logo-full {
+    position: relative;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* Las variantes monocromáticas se superponen con un respiro suave */
+.brand-logo .logo-scrolled-light,
+.brand-logo .logo-scrolled-dark {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Al bajar (.site-header.scrolled) en modo claro (#255b41) */
+.site-header.scrolled .brand-logo .logo-full,
+.site-header.scrolled .brand-logo .logo-scrolled-dark {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.site-header.scrolled .brand-logo .logo-scrolled-light {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Al bajar (.site-header.scrolled) en modo oscuro (#7ed4a6) */
+html[data-theme="dark"] .site-header.scrolled .brand-logo .logo-full,
+html[data-theme="dark"] .site-header.scrolled .brand-logo .logo-scrolled-light {
+    opacity: 0;
+    pointer-events: none;
+}
+
+html[data-theme="dark"] .site-header.scrolled .brand-logo .logo-scrolled-dark {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .brand-text {
@@ -274,17 +315,18 @@ a {
     list-style: none;
     display: flex;
     align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+    gap: 6px;
+    flex-wrap: nowrap;
 }
 
 /* Estado inicial: letras blancas sobre fondo verde */
 .main-nav a {
     display: inline-block;
-    padding: 6px 10px;
-    font-size: 0.78rem;
+    padding: 6px 8px;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
     color: var(--color-text-light);
     background-color: transparent;
     border-radius: 0;
@@ -319,6 +361,23 @@ a {
     color: var(--color-primary-hover);
     font-weight: 700;
 }
+
+/* Si la ventana en escritorio es algo estrecha, permitir wrap suave sin romper el botón */
+@media (max-width: 1120px) and (min-width: 851px) {
+    .brand-logo {
+        margin-right: 18px;
+    }
+
+    .brand-logo img {
+        height: 38px;
+    }
+
+    .main-nav a {
+        padding: 5px 6px;
+        font-size: 0.7rem;
+    }
+}
+
 /* 4-. CONTENIDO PRINCIPAL Y TIPOGRAFÍA */
 
 .main-content {
@@ -792,6 +851,7 @@ html[data-theme="dark"] .img-credit {
     .main-nav ul {
         flex-direction: column;
         align-items: stretch;
+        flex-wrap: nowrap;
         gap: 6px;
         background-color: rgba(27, 70, 49, 0.88);
         backdrop-filter: blur(10px);
@@ -833,6 +893,7 @@ html[data-theme="dark"] .img-credit {
         width: 100%;
         padding: 10px 12px;
         font-size: 0.82rem;
+        white-space: normal;
         background-color: transparent;
         border-radius: 0;
     }
@@ -858,6 +919,10 @@ html[data-theme="dark"] .img-credit {
     .three-col-gallery {
         grid-template-columns: 1fr;
         gap: 18px;
+    }
+
+    .brand-logo {
+        margin-right: 0;
     }
 }
 
@@ -1028,6 +1093,7 @@ html[data-theme="dark"] .img-credit {
 .nav-theme-item {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     margin-left: 4px;
 }
 
@@ -1099,15 +1165,15 @@ html[data-theme="dark"] body {
 
 html[data-theme="dark"] .site-header {
     background-color: #163B2A;
-    border-bottom-color: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    border-bottom: none;
+    box-shadow: none;
 }
 
 html[data-theme="dark"] .site-header.scrolled {
-    background-color: #14201B;
+    background-color: var(--color-bg-page);
     color: var(--color-text-dark);
-    border-bottom-color: #263E33;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    border-bottom: none;
+    box-shadow: none;
 }
 
 html[data-theme="dark"] .brand-title {
@@ -1310,6 +1376,10 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
 
     .theme-toggle-text {
         display: none;
+    }
+
+    .brand-logo img {
+        height: 34px;
     }
 }
 
