@@ -18,7 +18,7 @@
     --color-text-light: #FFFFFF;
 
     --font-main: 'Montserrat', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    --max-width-container: 1370px;
+    --max-width-container: 1200px;
     --radius-card: 10px;
     --radius-pill: 50px;
     --radius-btn: 7px;
@@ -96,7 +96,7 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 48px;
+    gap: 32px;
     padding-left: 0;
     padding-right: 0;
 }
@@ -367,7 +367,7 @@ html[data-theme="dark"] .site-header.scrolled .brand-logo .logo-scrolled-dark {
 
 @media (max-width: 1120px) and (min-width: 851px) {
     .header-content {
-        gap: 24px;
+        gap: 20px;
     }
 
     .brand-logo img {
