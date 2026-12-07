@@ -18,7 +18,7 @@
     --color-text-light: #FFFFFF;
 
     --font-main: 'Montserrat', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    --max-width-container: 1020px;
+    --max-width-container: 1370px;
     --radius-card: 10px;
     --radius-pill: 50px;
     --radius-btn: 7px;
@@ -85,7 +85,6 @@ a {
     transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* Estado al bajar en la página (animación hacia blanco con letras verdes) */
 .site-header.scrolled {
     background-color: #FFFFFF;
     color: var(--color-primary-dark);
@@ -97,14 +96,18 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 48px;
+    padding-left: 0;
+    padding-right: 0;
 }
 
-/* Logotipo y Nombre Institucional */
+/* Logotipo Institucional */
 .brand-logo {
     display: inline-flex;
     align-items: center;
-    margin-right: 36px; /* Separa el logo de INICIO sin tocar los demás enlaces */
+    margin-left: 0;
+    margin-right: auto;
+    padding: 0;
     text-decoration: none;
     outline: none;
     flex-shrink: 0;
@@ -112,18 +115,19 @@ a {
 }
 
 .brand-logo img {
-    height: 44px;
+    height: 38px;
     width: auto;
     max-width: none;
     object-fit: contain;
     border-radius: 0;
     background-color: transparent;
     padding: 0;
+    margin: 0;
     box-shadow: none;
     transition: opacity 0.25s ease;
 }
 
-/* El logo original define el tamaño del contenedor en flujo normal */
+/* Variante inicial a color define el tamaño en flujo normal */
 .brand-logo .logo-full {
     position: relative;
     opacity: 1;
@@ -131,7 +135,7 @@ a {
     z-index: 1;
 }
 
-/* Las variantes monocromáticas se superponen con un respiro suave */
+/* Variantes monocromáticas superpuestas para fundido limpio */
 .brand-logo .logo-scrolled-light,
 .brand-logo .logo-scrolled-dark {
     position: absolute;
@@ -199,7 +203,7 @@ html[data-theme="dark"] .site-header.scrolled .brand-logo .logo-scrolled-dark {
     color: var(--color-text-muted);
 }
 
-/* Botón de menú móvil (mismo diseño de píldora que el anterior) */
+/* Botón de menú móvil */
 .nav-toggle {
     display: none;
     align-items: center;
@@ -223,7 +227,6 @@ html[data-theme="dark"] .site-header.scrolled .brand-logo .logo-scrolled-dark {
     background-color: rgba(255, 255, 255, 0.22);
 }
 
-/* Botón de menú móvil al bajar (.scrolled: sobre fondo blanco) */
 .site-header.scrolled .nav-toggle {
     background-color: var(--color-accent-mint);
     color: var(--color-primary-dark);
@@ -362,14 +365,13 @@ html[data-theme="dark"] .site-header.scrolled .brand-logo .logo-scrolled-dark {
     font-weight: 700;
 }
 
-/* Si la ventana en escritorio es algo estrecha, permitir wrap suave sin romper el botón */
 @media (max-width: 1120px) and (min-width: 851px) {
-    .brand-logo {
-        margin-right: 18px;
+    .header-content {
+        gap: 24px;
     }
 
     .brand-logo img {
-        height: 38px;
+        height: 34px;
     }
 
     .main-nav a {
@@ -667,28 +669,35 @@ html[data-theme="dark"] .img-credit {
 /* 8-. PIE DE PÁGINA */
 
 .site-footer {
-    background-color: var(--color-primary-dark);
-    color: var(--color-text-light);
+    background-color: var(--color-bg-page);
+    color: var(--color-primary-dark);
+    border-top: 1px solid var(--color-primary-dark);
     padding: 18px 0;
     margin-top: auto;
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
 }
 
 .footer-content {
     display: flex;
+    flex-direction: row;
     align-items: center;
-    gap: 16px;
+    justify-content: flex-start;
+    gap: 14px;
+    padding-left: 0;
+    padding-right: 0;
 }
 
 .footer-logo-link {
-    width: 54px;
-    height: 54px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background-color: var(--color-text-light);
-    display: flex;
+    background-color: transparent;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    padding: 2px;
+    margin: 0;
+    padding: 0;
     overflow: hidden;
     transition: transform var(--transition-fast);
 }
@@ -709,7 +718,11 @@ html[data-theme="dark"] .img-credit {
 
 .footer-content p {
     font-size: 0.85rem;
+    line-height: 1.25;
+    color: var(--color-primary-dark);
     opacity: 0.95;
+    margin: 0;
+    text-align: left;
 }
 
 /* 9-. TABLAS */
@@ -920,10 +933,6 @@ html[data-theme="dark"] .img-credit {
         grid-template-columns: 1fr;
         gap: 18px;
     }
-
-    .brand-logo {
-        margin-right: 0;
-    }
 }
 
 @media (max-width: 550px) {
@@ -964,9 +973,7 @@ html[data-theme="dark"] .img-credit {
     }
 
     .footer-content {
-        flex-direction: column;
-        text-align: center;
-        gap: 10px;
+        gap: 12px;
     }
 }
 
@@ -1135,7 +1142,6 @@ html[data-theme="dark"] .img-credit {
     line-height: 1;
 }
 
-/* Por defecto (modo claro): muestra luna sólida, oculta sol */
 .theme-toggle .icon-sun {
     display: none;
 }
@@ -1144,7 +1150,6 @@ html[data-theme="dark"] .img-credit {
     display: block;
 }
 
-/* Paleta y superficies en modo oscuro */
 html[data-theme="dark"] {
     color-scheme: dark;
     --color-bg-page: #0F1714;
@@ -1331,11 +1336,16 @@ html[data-theme="dark"] .glossary-popover-close:hover {
 }
 
 html[data-theme="dark"] .site-footer {
-    background-color: #122B20;
-    border-top: 1px solid #223B30;
+    background-color: var(--color-bg-page);
+    color: #7ED4A6;
+    border-top: 1px solid #7ED4A6;
 }
 
-/* En modo oscuro: oculta luna, muestra sol sólido */
+html[data-theme="dark"] .footer-content p {
+    color: #7ED4A6;
+    text-align: left;
+}
+
 html[data-theme="dark"] .theme-toggle .icon-moon {
     display: none;
 }
@@ -1379,7 +1389,7 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
     }
 
     .brand-logo img {
-        height: 34px;
+        height: 32px;
     }
 }
 
@@ -1426,7 +1436,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
     background: #7ED4A6;
 }
 
-/* 15-. AVISO DE PÁGINA EN DESARROLLO (TEMPORALMENTE)
+/* 15-. AVISO DE PÁGINA EN DESARROLLO (TEMPORALMENTE) */
 
 .dev-notice-box {
     max-width: 640px;
@@ -1471,7 +1481,7 @@ html[data-theme="dark"] .dev-notice-text {
         margin: 16px auto;
         padding: 26px 18px;
     }
-} */
+}
 
 /* 16-. JUSTIFICACIÓN GENERAL DE TEXTOS */
 
@@ -1490,7 +1500,6 @@ html[data-theme="dark"] .dev-notice-text {
     hyphens: auto;
 }
 
-/* Mantener centrado solo donde conviene visualmente */
 .info-card h2,
 .info-card h3,
 .gallery-item figcaption,
@@ -1511,18 +1520,7 @@ html[data-theme="dark"] .dev-notice-text {
     .layers-list li,
     .tag-list li,
     .glossary-popover-body {
-        text-align: justify;
-        text-justify: inter-word;
         overflow-wrap: break-word;
-    }
-
-    .info-card h2,
-    .info-card h3,
-    .gallery-item figcaption,
-    .table-figure figcaption,
-    .dev-notice-box,
-    .dev-notice-text {
-        text-align: center;
     }
 }
 
